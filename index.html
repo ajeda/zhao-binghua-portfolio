@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#e9ebea">
+    <meta name="description" content="赵炳华的 2022—2026 视觉设计与摄影作品集，涵盖品牌、电商、平面、UI 与三维设计。">
+    <title>赵炳华 — 视觉设计与摄影</title>
+    <link rel="stylesheet" href="styles.css?v=4">
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <!--
+      THESIS: A portfolio as a movable contact sheet, not a generic headline above a grid.
+      OWN-WORLD: Cool mineral gray, ink-black type, signal orange, crop marks, and tactile image studies.
+      STORY: See the portfolio work, filter and inspect each project, then reach out to hire.
+      FIRST VIEWPORT: Name and navigation above a large two-line statement beside a draggable, layered design specimen.
+      FORM: Experience; a contact-sheet narrative with one hand-built interactive 3D study (no concept-roll runtime available).
+    -->
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
+    <div class="cursor-orbit" aria-hidden="true"><span></span></div>
+
+    <header class="site-header page-shell">
+      <a class="brand" href="#top" aria-label="回到页面顶部">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-copy">
+          <strong>赵炳华</strong>
+          <span>视觉设计 / 摄影</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#works">作品</a>
+        <a href="#about">关于</a>
+        <a class="nav-contact" href="#contact">联系 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero page-shell" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy reveal">
+          <h1 id="hero-title">让视觉，<br>连接品牌、<br><span>产品与日常。</span></h1>
+          <div class="hero-bottom">
+            <p>平面设计师 · 摄影爱好者<br>品牌、电商、平面、UI 与三维<br>2022—2026 作品精选</p>
+            <div class="hero-actions">
+              <a class="text-link" href="#works">浏览作品 <span aria-hidden="true">↓</span></a>
+              <a class="text-link text-link-muted" href="#contact">合作联系 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-art-wrap reveal">
+          <div class="art-stage" id="art-stage" tabindex="0" role="group" aria-label="可交互的三维作品展示。拖动鼠标或触摸旋转，也可使用方向键。">
+            <span class="stage-coordinate coordinate-top" aria-hidden="true">SELECTED WORKS&nbsp; / &nbsp;2022—2026</span>
+            <span class="stage-coordinate coordinate-side" aria-hidden="true">赵炳华 · 视觉设计与摄影</span>
+            <div class="design-object" id="design-object" aria-hidden="true">
+              <div class="object-shadow"></div>
+              <div class="object-back object-layer"></div>
+              <div class="object-mid object-layer"></div>
+              <div class="object-front object-layer">
+                <img class="object-art" src="assets/portfolio/hero-free-flight.webp" alt="">
+                <span class="object-stamp">2024 · 个人作品</span>
+                <span class="object-index">FREE FLIGHT</span>
+              </div>
+            </div>
+            <span class="stage-cross cross-one" aria-hidden="true">+</span>
+            <span class="stage-cross cross-two" aria-hidden="true">+</span>
+            <p class="stage-instruction">按住拖动 · 方向键旋转</p>
+          </div>
+          <div class="stage-tools" aria-label="三维示意图控制">
+            <span>可拖动的立体示意图</span>
+            <div>
+              <button type="button" class="icon-button" id="rotate-left" aria-label="向左旋转">↶</button>
+              <button type="button" class="icon-button" id="rotate-reset" aria-label="重置角度">·</button>
+              <button type="button" class="icon-button" id="rotate-right" aria-label="向右旋转">↷</button>
+            </div>
+          </div>
+        </div>
+        <a class="scroll-cue" href="#works"><span aria-hidden="true"></span> 向下探索</a>
+      </section>
+
+      <section class="works-section page-shell" id="works" aria-labelledby="works-title">
+        <div class="section-heading reveal">
+          <div>
+            <h2 id="works-title">2022—2026，作品精选。</h2>
+            <p>品牌包装、产品视觉、数字体验、平面设计与摄影。</p>
+          </div>
+          <p class="portfolio-note">案例图片来自个人作品集 PDF；选择项目可浏览原作品集页面。</p>
+        </div>
+
+        <div class="filter-row reveal">
+          <div class="filters" role="group" aria-label="按作品方向筛选">
+            <button type="button" class="filter-button is-active" data-filter="all" aria-pressed="true">全部 <span>07</span></button>
+            <button type="button" class="filter-button" data-filter="brand" aria-pressed="false">品牌与包装</button>
+            <button type="button" class="filter-button" data-filter="digital" aria-pressed="false">产品与数字体验</button>
+            <button type="button" class="filter-button" data-filter="graphic" aria-pressed="false">平面与三维</button>
+            <button type="button" class="filter-button" data-filter="photo" aria-pressed="false">摄影</button>
+          </div>
+          <p class="filter-hint" id="filter-status" role="status" aria-live="polite">显示全部 7 个项目</p>
+        </div>
+
+        <div class="project-grid" id="project-grid" aria-label="项目作品集"></div>
+        <noscript><p class="noscript-note">请启用 JavaScript 以使用作品筛选和详情浏览。</p></noscript>
+      </section>
+
+      <section class="interlude page-shell reveal" aria-label="关于作品集">
+        <p>一张图，<br>可以有很多种<span>观看方式。</span></p>
+        <span class="interlude-mark" aria-hidden="true">◎</span>
+      </section>
+
+      <section class="about-section page-shell" id="about" aria-labelledby="about-title">
+        <div class="about-heading reveal">
+          <h2 id="about-title">关于赵炳华，<br>让作品来说话。</h2>
+          <span class="about-asterisk" aria-hidden="true">✳</span>
+        </div>
+        <div class="about-content reveal">
+          <p class="about-placeholder">作品收录了 2022—2026 年间的视觉设计与摄影实践，涵盖品牌与包装、电商页面、UI 界面、三维呈现及个人摄影。这里既有完整的品牌项目，也有海报、插画与对日常场景的记录。</p>
+          <div class="about-facts">
+            <div><span>作品方向</span><strong>品牌 · 电商 · 平面 · UI · 三维</strong></div>
+            <div><span>作品时间</span><strong>2022—2026</strong></div>
+            <div><span>个人创作</span><strong>摄影 · 海报 · 插画</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-section page-shell" id="contact" aria-labelledby="contact-title">
+        <div class="contact-main">
+          <h2 id="contact-title">有个想法？<br><span>一起完成它。</span></h2>
+          <div class="contact-action">
+            <p>项目合作、设计咨询与工作邀请，<br>欢迎通过邮件联系。</p>
+            <a class="contact-button" id="contact-cta" href="mailto:1749780225@qq.com?subject=%E4%BD%9C%E5%93%81%E5%90%88%E4%BD%9C%E5%92%A8%E8%AF%A2">发送合作邀约 <span aria-hidden="true">↗</span></a>
+            <div class="contact-details">
+              <a id="contact-phone" href="tel:17631239465"><span>电话</span><strong>176 3123 9465</strong></a>
+              <a id="contact-email" href="mailto:1749780225@qq.com"><span>邮箱</span><strong>1749780225@qq.com</strong></a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-bottom"><span>欢迎通过电话或邮箱联系。</span><a href="#top">回到顶部 ↑</a></div>
+      </section>
+    </main>
+
+    <footer class="site-footer page-shell">
+      <span>赵炳华 <span aria-hidden="true">©</span> <span id="current-year"></span></span>
+      <span>VISUAL DESIGN · 2022—2026</span>
+    </footer>
+
+    <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-inner">
+        <button type="button" class="dialog-close" id="dialog-close" aria-label="关闭项目详情">×</button>
+        <div class="dialog-overview">
+          <div class="dialog-visual" id="dialog-visual"></div>
+          <div class="dialog-copy">
+            <h2 id="dialog-title"></h2>
+            <p class="dialog-category" id="dialog-category"></p>
+            <p id="dialog-description"></p>
+          </div>
+        </div>
+        <div class="dialog-gallery" id="dialog-gallery" aria-label="项目原始作品集页面"></div>
+      </div>
+    </dialog>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
