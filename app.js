@@ -5,7 +5,7 @@ function pageRange(start, end) {
   return Array.from({ length: end - start + 1 }, (_, index) => start + index);
 }
 
-const projects = [
+const projectSeries = [
   {
     title: "瞳太医 · 蒸汽眼罩包装升级",
     category: "品牌 / 包装",
@@ -20,23 +20,47 @@ const projects = [
     type: "digital",
     coverPage: 16,
     pages: pageRange(12, 24),
-    description: "ULOOK AI 智能眼镜项目。作品页呈现产品外观与包装展示、电商详情页、APP 界面，以及市场调研和产品表达内容。"
+    description: "ULOOK 智能眼镜项目。作品页呈现产品外观与包装展示、电商详情页、APP 界面，以及市场调研和产品表达内容。"
   },
   {
-    title: "平面视觉与电商作品",
+    title: "消费等级图标与插画",
     category: "平面 / 插画",
     type: "graphic",
-    coverPage: 31,
-    pages: [...pageRange(26, 31), 33, 34],
-    description: "跨品类视觉作品选集，包含消费者等级图标、插画、商品视觉与节日/宣传海报，呈现不同的版式、插画和色彩练习。"
+    coverPage: 27,
+    pages: [26, 27],
+    description: "消费者额度等级图标与插画练习，按原作品集页面一并呈现。"
   },
   {
-    title: "马鲛鱼详情页与三维渲染",
-    category: "电商 / 三维",
+    title: "食品包装设计",
+    category: "包装 / 平面设计",
+    type: "brand",
+    coverPage: 29,
+    pages: [29],
+    description: "食品包装视觉练习，作品页展示不同包装方案与应用效果。"
+  },
+  {
+    title: "马鲛鱼包装、详情页与三维",
+    category: "品牌 / 电商 / 三维",
     type: "digital",
-    coverPage: 36,
-    pages: [35, 36],
-    description: "马鲛鱼手机端电商详情页与三维展示，作品页呈现产品介绍、手机页面设计及三维渲染。"
+    coverPage: 28,
+    pages: [28, 33, 35, 36],
+    description: "马鲛鱼产品视觉项目，整合包装展示、电商详情页与三维渲染内容。"
+  },
+  {
+    title: "海报设计精选",
+    category: "平面 / 海报",
+    type: "graphic",
+    coverPage: 31,
+    pages: [30, 31, 32],
+    description: "将作品集中的独立海报集中展示，包含节日与活动视觉、摄影主题海报等作品。"
+  },
+  {
+    title: "脑眼趣联海报系列",
+    category: "平面 / 海报系列",
+    type: "graphic",
+    coverPage: 34,
+    pages: [34],
+    description: "脑眼趣联主题的系列海报，保留原作品集中的成组呈现。"
   },
   {
     title: "碰巧 · 甜品品牌视觉",
@@ -53,17 +77,54 @@ const projects = [
     coverPage: 48,
     pages: pageRange(48, 55),
     description: "碰巧甜品 APP 项目与界面设计，作品页展示思维导图、软件概述、用户画像、调研流程、色彩与字体规范及部分页面。"
-  },
-  {
-    title: "个人摄影作品",
-    category: "摄影",
-    type: "photo",
-    coverPage: 57,
-    pages: [32, 57, 58],
-    description: "个人摄影作品节选，收录城市建筑、自然、人物与生活场景。建筑主题作品页注明所用图片由本人拍摄。"
   }
 ];
 
+const photoWorks = [
+  { title: "百叶窗影", category: "摄影 / 光影", sourcePage: 57, alt: "百叶窗上的横向光影" },
+  { title: "玻璃倒影", category: "摄影 / 城市", sourcePage: 57, alt: "玻璃建筑中的倒影与行人" },
+  { title: "夜色站台", category: "摄影 / 夜景", sourcePage: 57, alt: "夜色中的建筑与暖色灯光" },
+  { title: "城市暮色", category: "摄影 / 城市", sourcePage: 57, alt: "城市天际线与红色晚霞" },
+  { title: "舞台现场", category: "摄影 / 人文", sourcePage: 57, alt: "黑白光影下的舞台与观众" },
+  { title: "海边栈道", category: "摄影 / 风景", sourcePage: 57, alt: "海面、天空与海边栈道" },
+  { title: "行走的人", category: "摄影 / 人文", sourcePage: 57, alt: "黑白建筑廊道中行走的人" },
+  { title: "街头光影", category: "摄影 / 人像", sourcePage: 57, alt: "街头光影中的人物侧影" },
+  { title: "蓝天下的建筑", category: "摄影 / 建筑", sourcePage: 57, alt: "蓝天映衬下的城市建筑" },
+  { title: "绿色园区", category: "摄影 / 城市", sourcePage: 57, alt: "树木环绕的园区鸟瞰" },
+  { title: "夜雾", category: "摄影 / 夜景", sourcePage: 57, alt: "灯光照亮夜间水汽" },
+  { title: "室内灯影", category: "摄影 / 静物", sourcePage: 57, alt: "暖色室内灯饰与墙面" },
+  { title: "自行车与倒影", category: "摄影 / 静物", sourcePage: 57, alt: "窗边自行车与玻璃倒影" },
+  { title: "湖畔停留", category: "摄影 / 人文", sourcePage: 57, alt: "湖畔树影下休憩的人物" },
+  { title: "街角一隅", category: "摄影 / 人文", sourcePage: 57, alt: "砖墙街角中的人物" },
+  { title: "红墙下的行人", category: "摄影 / 城市", sourcePage: 57, alt: "红色建筑前经过的行人" },
+  { title: "古塔夜景", category: "摄影 / 建筑", sourcePage: 57, alt: "湖面倒映亮灯的古塔" },
+  { title: "建筑弧线", category: "摄影 / 建筑", sourcePage: 57, alt: "现代建筑外立面的弧形结构" },
+  { title: "古建筑修缮", category: "摄影 / 建筑", sourcePage: 57, alt: "脚手架中的古建筑修缮现场" },
+  { title: "城市天际线", category: "摄影 / 城市", sourcePage: 57, alt: "暮色中的城市高楼剪影" },
+  { title: "穹顶空间", category: "摄影 / 建筑", sourcePage: 57, alt: "弧形穹顶与地面倒影" },
+  { title: "建筑通道", category: "摄影 / 建筑", sourcePage: 57, alt: "黑白对称的建筑通道" },
+  { title: "展厅一角", category: "摄影 / 人文", sourcePage: 57, alt: "观众在展厅内观看展览" },
+  { title: "荷花", category: "摄影 / 花卉", sourcePage: 58, alt: "暗色荷叶间盛开的荷花" },
+  { title: "檐角与蓝天", category: "摄影 / 建筑", sourcePage: 58, alt: "蓝天下的传统建筑檐角" },
+  { title: "建筑空间", category: "摄影 / 建筑", sourcePage: 58, alt: "黑白几何线条构成的室内空间" },
+  { title: "湖畔城市", category: "摄影 / 城市", sourcePage: 58, alt: "湖面、桥梁与远处城市" },
+  { title: "花影", category: "摄影 / 花卉", sourcePage: 58, alt: "虚化光影中的黄色花朵" },
+  { title: "红花", category: "摄影 / 花卉", sourcePage: 58, alt: "深色叶片间的一朵红花" },
+  { title: "雏菊", category: "摄影 / 花卉", sourcePage: 58, alt: "黄色花丛中的雏菊" },
+  { title: "石狮", category: "摄影 / 建筑", sourcePage: 58, alt: "蓝天背景下的石狮雕像" },
+  { title: "海滩上的狗", category: "摄影 / 生活", sourcePage: 58, alt: "海滩上的一只狗" },
+  { title: "高空作业", category: "摄影 / 城市", sourcePage: 58, alt: "建筑外墙上进行作业的人" },
+  { title: "夜色街灯", category: "摄影 / 夜景", sourcePage: 58, alt: "夜色中亮起街灯的楼宇" },
+  { title: "老街与人群", category: "摄影 / 人文", sourcePage: 58, alt: "老街建筑前经过的人群" },
+  { title: "花苞", category: "摄影 / 花卉", sourcePage: 58, alt: "暗色荷叶间的粉色花苞" }
+].map((photo, index) => ({
+  ...photo,
+  type: "photo",
+  description: `来自原作品集第 ${photo.sourcePage} 页的单张摄影作品。`,
+  coverImage: `assets/portfolio/photos/photo-${String(index + 1).padStart(2, "0")}.webp`
+}));
+
+const projects = [...projectSeries, ...photoWorks];
 const grid = document.querySelector("#project-grid");
 const filterButtons = [...document.querySelectorAll(".filter-button")];
 const filterStatus = document.querySelector("#filter-status");
@@ -75,6 +136,10 @@ let currentFilter = "all";
 
 function pageImagePath(pageNumber) {
   return `assets/portfolio/slides/page-${String(pageNumber).padStart(2, "0")}.webp`;
+}
+
+function projectImagePath(project) {
+  return project.coverImage || pageImagePath(project.coverPage);
 }
 
 function showImageError(image, message) {
@@ -93,16 +158,23 @@ function createProjectCard(project) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "project-card";
-  button.setAttribute("aria-label", `查看项目：${project.title}，${project.category}，共 ${project.pages.length} 页`);
+  button.setAttribute(
+    "aria-label",
+    project.type === "photo"
+      ? `查看单张摄影作品：${project.title}`
+      : `查看项目：${project.title}，${project.category}，共 ${project.pages.length} 页`
+  );
 
   const visual = document.createElement("span");
-  visual.className = "project-visual";
+  visual.className = project.type === "photo"
+    ? "project-visual project-visual--photo"
+    : "project-visual";
   visual.setAttribute("aria-hidden", "true");
 
   const backdrop = document.createElement("span");
   backdrop.className = "visual-backdrop";
   const image = document.createElement("img");
-  image.src = pageImagePath(project.coverPage);
+  image.src = projectImagePath(project);
   image.alt = "";
   image.loading = "lazy";
   image.decoding = "async";
@@ -112,7 +184,7 @@ function createProjectCard(project) {
 
   const tag = document.createElement("span");
   tag.className = "visual-tag";
-  tag.textContent = `展开查看 · ${project.pages.length} 页`;
+  tag.textContent = project.type === "photo" ? "单张摄影作品" : `展开查看 · ${project.pages.length} 页`;
   visual.append(tag);
 
   const meta = document.createElement("span");
@@ -158,37 +230,46 @@ function renderProjects() {
 }
 
 function openProject(project) {
-  document.querySelector("#dialog-category").textContent = `${project.category} · ${project.pages.length} 个作品页面`;
+  const isPhoto = project.type === "photo";
+  document.querySelector("#dialog-category").textContent = isPhoto
+    ? `${project.category} · 单张作品`
+    : `${project.category} · ${project.pages.length} 个作品页面`;
   document.querySelector("#dialog-title").textContent = project.title;
   document.querySelector("#dialog-description").textContent = project.description;
   dialogVisual.replaceChildren();
   const cover = document.createElement("img");
-  cover.src = pageImagePath(project.coverPage);
-  cover.alt = `${project.title}作品主视觉，来自作品集 PDF 第 ${project.coverPage} 页`;
-  showImageError(cover, `无法加载项目主视觉：${project.title}`);
+  cover.src = projectImagePath(project);
+  cover.alt = isPhoto
+    ? project.alt
+    : `${project.title}作品主视觉，来自作品集 PDF 第 ${project.coverPage} 页`;
+  showImageError(cover, `无法加载作品图片：${project.title}`);
   dialogVisual.append(cover);
 
   const galleryHeading = document.createElement("p");
   galleryHeading.className = "dialog-gallery-heading";
-  galleryHeading.textContent = `封面单独置顶 · 其余页面按 PDF 顺序 · 共 ${project.pages.length} 页`;
+  galleryHeading.textContent = isPhoto
+    ? `单张摄影作品 · 原作品集第 ${project.sourcePage} 页`
+    : `封面单独置顶 · 其余页面按 PDF 顺序 · 共 ${project.pages.length} 页`;
   dialogGallery.replaceChildren(galleryHeading);
 
-  project.pages
-    .filter(pageNumber => pageNumber !== project.coverPage)
-    .forEach(pageNumber => {
-      const figure = document.createElement("figure");
-      figure.className = "dialog-page";
-      const image = document.createElement("img");
-      image.src = pageImagePath(pageNumber);
-      image.alt = `${project.title}，原作品集第 ${pageNumber} 页`;
-      image.loading = "lazy";
-      image.decoding = "async";
-      showImageError(image, `原作品集第 ${pageNumber} 页暂不可用`);
-      const caption = document.createElement("figcaption");
-      caption.textContent = `原作品集 · P${String(pageNumber).padStart(2, "0")}`;
-      figure.append(image, caption);
-      dialogGallery.append(figure);
-    });
+  if (!isPhoto) {
+    project.pages
+      .filter(pageNumber => pageNumber !== project.coverPage)
+      .forEach(pageNumber => {
+        const figure = document.createElement("figure");
+        figure.className = "dialog-page";
+        const image = document.createElement("img");
+        image.src = pageImagePath(pageNumber);
+        image.alt = `${project.title}，原作品集第 ${pageNumber} 页`;
+        image.loading = "lazy";
+        image.decoding = "async";
+        showImageError(image, `原作品集第 ${pageNumber} 页暂不可用`);
+        const caption = document.createElement("figcaption");
+        caption.textContent = `原作品集 · P${String(pageNumber).padStart(2, "0")}`;
+        figure.append(image, caption);
+        dialogGallery.append(figure);
+      });
+  }
 
   if (typeof dialog.showModal === "function") {
     dialog.showModal();
@@ -330,5 +411,6 @@ document.querySelector("#contact-email").href = mailto;
 document.querySelector("#contact-phone").href = `tel:${CONTACT_PHONE}`;
 
 document.querySelector("#current-year").textContent = new Date().getFullYear();
+document.querySelector("#all-project-count").textContent = String(projects.length).padStart(2, "0");
 renderProjects();
 updateReadingProgress();

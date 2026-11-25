@@ -49,7 +49,7 @@ components:
 
 The portfolio treats each project as a visual study that can be examined, sorted, and opened. The interface borrows the crop marks, registration details, and layered proofs of a design work surface, while keeping the work itself larger than its controls. Small amounts of English production notation act as labels, not as claims about the owner's experience.
 
-The surface is cool, direct, and tactile: mineral gray fields, ink typography, and one signal-orange accent. Locally stored pages from Zhao Binghua's supplied portfolio PDF provide the actual project imagery. Project details and personal contact information remain editable.
+The surface is cool, direct, and tactile: mineral gray fields, ink typography, and one signal-orange accent. Locally stored project pages and individually extracted photographs from Zhao Binghua's supplied portfolio PDF provide the actual imagery. Project details and personal contact information remain editable.
 
 **Key Characteristics:**
 - A draggable, layered poster crop from the supplied portfolio introduces the work.
@@ -97,11 +97,11 @@ The palette pairs cool mineral neutrals with ink and signal orange; cobalt appea
 
 The main content uses a centered shell capped at 1320px, with 56px desktop side gutters, 26px at medium widths, and 18px on narrow screens. The opening pairs a headline with the interactive specimen; at narrow widths it stacks the copy above the artwork. Projects form a three-column gallery, reducing to two columns below 900px and remaining two columns on mobile. Image ratios vary by position to avoid a uniform catalogue rhythm.
 
-Large vertical intervals distinguish the work, interlude, biography placeholder, and contact close. The navigation and controls remain compact; the project imagery receives the largest surfaces.
+Large vertical intervals distinguish the work, interlude, about section, and contact close. The navigation and controls remain compact; the project imagery receives the largest surfaces.
 
 ## Elevation & Depth
 
-Most surfaces are flat. Depth belongs to the 3D sample poster, which uses three offset planes and a soft directional shadow; project imagery and the contact region stay in the page plane. The project dialog uses a broad, low-contrast shadow to separate its protected detail view from the page.
+Most surfaces are flat. Depth belongs to the 3D poster artwork, which uses three offset planes and a soft directional shadow; project imagery and the contact region stay in the page plane. The project dialog uses a broad, low-contrast shadow to separate its protected detail view from the page.
 
 ## Shapes
 
@@ -121,14 +121,14 @@ The site uses square image edges, thin rules, crop corners, and geometric cuts. 
 
 ### Cards / Containers
 - **Corner Style:** Square; project cards have no enclosing panel.
-- **Background:** Locally hosted pages exported from the supplied portfolio PDF, shown uncropped.
+- **Background:** Locally hosted project pages and single-photo images extracted from the supplied portfolio PDF.
 - **Shadow Strategy:** None on gallery items; depth remains within the artwork.
 - **Border:** Crop marks are part of the visual treatment; do not frame each card.
 - **Internal Padding:** Project title and category sit below the image, aligned to its leading edge.
 
 ## Do's and Don'ts
 
-- Keep the original portfolio pages intact and preserve their page order in project details.
+- Keep each multi-page case in original PDF order; show photography as individual images.
 - Keep project filters, details, 3D controls, and contact behavior available to keyboard users.
 - Preserve the reduced-motion mode and show a useful local fallback if an exported image fails to load.
 - Do not add invented clients, outcomes, awards, biography, or contact details; use only information visible in the supplied PDF.

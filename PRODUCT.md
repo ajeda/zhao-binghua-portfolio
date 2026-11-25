@@ -16,7 +16,8 @@ Showcase the owner's design and photography work and make it easy for visitors t
 
 ## Capabilities and Constraints
 
-- The site presents seven projects adapted from the supplied portfolio PDF, including brand/packaging, digital products, graphic work, e-commerce/3D, and photography.
+- The site groups related project pages into case studies, collects standalone posters together, and displays each of the 36 extracted photographs as its own item.
+- Case studies cover brand/packaging, digital products, graphic work, e-commerce, and 3D.
 - Project imagery is stored locally as optimized WebP pages exported from the PDF; case details preserve the original page sequence.
 - Use only facts visible in the supplied portfolio. Do not invent biography details, awards, outcomes, or personal credentials.
 - Personal phone and email are taken from the portfolio cover. Do not treat contact information printed inside a project mockup as the owner's contact details.
