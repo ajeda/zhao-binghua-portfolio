@@ -119,12 +119,19 @@ const photoWorks = [
   { title: "花苞", category: "摄影 / 花卉", sourcePage: 58, alt: "暗色荷叶间的粉色花苞" }
 ].map((photo, index) => ({
   ...photo,
-  type: "photo",
-  description: `来自原作品集第 ${photo.sourcePage} 页的单张摄影作品。`,
   coverImage: `assets/portfolio/photos/photo-${String(index + 1).padStart(2, "0")}.webp`
 }));
 
-const projects = [...projectSeries, ...photoWorks];
+const photoCollection = {
+  title: "个人摄影作品",
+  category: "摄影 / 作品合集",
+  type: "photo",
+  coverPage: 56,
+  photos: photoWorks,
+  description: "将原作品集中的 36 张摄影作品收录在同一个合集中，每张作品都可单独浏览。"
+};
+
+const projects = [...projectSeries, photoCollection];
 const grid = document.querySelector("#project-grid");
 const filterButtons = [...document.querySelectorAll(".filter-button")];
 const filterStatus = document.querySelector("#filter-status");
@@ -161,14 +168,12 @@ function createProjectCard(project) {
   button.setAttribute(
     "aria-label",
     project.type === "photo"
-      ? `查看单张摄影作品：${project.title}`
+      ? `查看摄影作品合集：${project.title}，共 ${project.photos.length} 张`
       : `查看项目：${project.title}，${project.category}，共 ${project.pages.length} 页`
   );
 
   const visual = document.createElement("span");
-  visual.className = project.type === "photo"
-    ? "project-visual project-visual--photo"
-    : "project-visual";
+  visual.className = "project-visual";
   visual.setAttribute("aria-hidden", "true");
 
   const backdrop = document.createElement("span");
@@ -184,7 +189,9 @@ function createProjectCard(project) {
 
   const tag = document.createElement("span");
   tag.className = "visual-tag";
-  tag.textContent = project.type === "photo" ? "单张摄影作品" : `展开查看 · ${project.pages.length} 页`;
+  tag.textContent = project.type === "photo"
+    ? `摄影合集 · ${project.photos.length} 张`
+    : `展开查看 · ${project.pages.length} 页`;
   visual.append(tag);
 
   const meta = document.createElement("span");
@@ -230,29 +237,45 @@ function renderProjects() {
 }
 
 function openProject(project) {
-  const isPhoto = project.type === "photo";
-  document.querySelector("#dialog-category").textContent = isPhoto
-    ? `${project.category} · 单张作品`
+  const isPhotoAlbum = project.type === "photo";
+  document.querySelector("#dialog-category").textContent = isPhotoAlbum
+    ? `${project.category} · ${project.photos.length} 张摄影作品`
     : `${project.category} · ${project.pages.length} 个作品页面`;
   document.querySelector("#dialog-title").textContent = project.title;
   document.querySelector("#dialog-description").textContent = project.description;
   dialogVisual.replaceChildren();
   const cover = document.createElement("img");
   cover.src = projectImagePath(project);
-  cover.alt = isPhoto
-    ? project.alt
+  cover.alt = isPhotoAlbum
+    ? "个人摄影作品章节页，原作品集第 56 页"
     : `${project.title}作品主视觉，来自作品集 PDF 第 ${project.coverPage} 页`;
-  showImageError(cover, `无法加载作品图片：${project.title}`);
+  showImageError(cover, `无法加载作品图片：${project.title}，请刷新页面重试`);
   dialogVisual.append(cover);
 
   const galleryHeading = document.createElement("p");
   galleryHeading.className = "dialog-gallery-heading";
-  galleryHeading.textContent = isPhoto
-    ? `单张摄影作品 · 原作品集第 ${project.sourcePage} 页`
+  galleryHeading.textContent = isPhotoAlbum
+    ? `摄影作品合集 · 共 ${project.photos.length} 张 · 原作品集第 57、58 页`
     : `封面单独置顶 · 其余页面按 PDF 顺序 · 共 ${project.pages.length} 页`;
+  dialogGallery.classList.toggle("dialog-gallery--photography", isPhotoAlbum);
   dialogGallery.replaceChildren(galleryHeading);
 
-  if (!isPhoto) {
+  if (isPhotoAlbum) {
+    project.photos.forEach(photo => {
+      const figure = document.createElement("figure");
+      figure.className = "dialog-page";
+      const image = document.createElement("img");
+      image.src = photo.coverImage;
+      image.alt = photo.alt;
+      image.loading = "lazy";
+      image.decoding = "async";
+      showImageError(image, `无法加载摄影作品「${photo.title}」，请刷新页面重试`);
+      const caption = document.createElement("figcaption");
+      caption.textContent = `${photo.title} · 原作品集第 ${photo.sourcePage} 页`;
+      figure.append(image, caption);
+      dialogGallery.append(figure);
+    });
+  } else {
     project.pages
       .filter(pageNumber => pageNumber !== project.coverPage)
       .forEach(pageNumber => {

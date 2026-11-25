@@ -121,14 +121,14 @@ The site uses square image edges, thin rules, crop corners, and geometric cuts. 
 
 ### Cards / Containers
 - **Corner Style:** Square; project cards have no enclosing panel.
-- **Background:** Locally hosted project pages and single-photo images extracted from the supplied portfolio PDF.
+- **Background:** Locally hosted project pages and single-photo images extracted from the supplied portfolio PDF, gathered into one photography collection.
 - **Shadow Strategy:** None on gallery items; depth remains within the artwork.
 - **Border:** Crop marks are part of the visual treatment; do not frame each card.
 - **Internal Padding:** Project title and category sit below the image, aligned to its leading edge.
 
 ## Do's and Don'ts
 
-- Keep each multi-page case in original PDF order; show photography as individual images.
+- Keep each multi-page case in original PDF order; show every photograph individually inside one photography collection.
 - Keep project filters, details, 3D controls, and contact behavior available to keyboard users.
 - Preserve the reduced-motion mode and show a useful local fallback if an exported image fails to load.
 - Do not add invented clients, outcomes, awards, biography, or contact details; use only information visible in the supplied PDF.
