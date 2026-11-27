@@ -1,17 +1,17 @@
 ---
 name: Personal Portfolio
-description: A monochrome movable contact sheet for graphic design and photography work.
+description: A movable contact sheet for graphic design and photography work.
 colors:
-  mineral-ground: "#e9e9e9"
-  paper: "#f7f7f7"
-  ink: "#171717"
-  secondary-ink: "#5e5e5e"
-  divider: "#c9c9c9"
-  graphite: "#454545"
-  dark-graphite: "#111111"
-  mid-gray: "#777777"
-  contact-ink: "#f7f7f7"
-  contact-note: "#c3c3c3"
+  mineral-ground: "#e9ebea"
+  paper: "#f7f8f6"
+  ink: "#17201f"
+  secondary-ink: "#59615e"
+  divider: "#c9cfcb"
+  signal-orange: "#e94e2f"
+  deep-orange: "#b93019"
+  cobalt: "#244e86"
+  contact-ink: "#191512"
+  contact-note: "#281712"
 typography:
   display:
     fontFamily: "DM Sans, PingFang SC, Microsoft YaHei, Arial, sans-serif"
@@ -33,7 +33,7 @@ spacing:
   shell-small: "18px"
 components:
   contact-band:
-    backgroundColor: "{colors.ink}"
+    backgroundColor: "{colors.signal-orange}"
     textColor: "{colors.contact-ink}"
   filter-active:
     backgroundColor: "{colors.ink}"
@@ -49,32 +49,34 @@ components:
 
 The portfolio treats each project as a visual study that can be examined, sorted, and opened. The interface borrows the crop marks, registration details, and layered proofs of a design work surface, while keeping the work itself larger than its controls. Small amounts of English production notation act as labels, not as claims about the owner's experience.
 
-The interface is strictly monochrome: layered whites, mineral grays, and black typography create a restrained, editorial frame for the work. Original artwork keeps its source colors; all navigation, controls, typography, and supporting surfaces stay black, white, or gray.
+The surface is cool, direct, and tactile: mineral gray fields, ink typography, and one signal-orange accent. Locally stored project pages and individually extracted photographs from Zhao Binghua's supplied portfolio PDF provide the actual imagery. Project details and personal contact information remain editable.
 
 **Key Characteristics:**
 - A draggable, layered poster crop from the supplied portfolio introduces the work.
 - Crops, grids, and overlapping planes express the making process.
-- Strong black typography, precise grayscale contrast, and restrained spacing keep navigation quiet.
+- Strong black typography and a single orange action color keep navigation quiet.
 
 ## Colors
 
-The interface palette uses only achromatic grays from black to white. Saturated color appears only in the owner's original portfolio artwork.
+The palette pairs cool mineral neutrals with ink and signal orange; cobalt appears only inside visual studies.
 
 ### Primary
-- **Graphite** (`#454545`): Quiet emphasis for selected details and interactive cues.
+- **Signal Orange** (`#e94e2f`): The hero emphasis, progress indicator, studio mark, and hiring surface.
+
+### Secondary
+- **Cobalt** (`#244e86`): A supporting plane inside artwork; do not extend it into navigation or general controls.
 
 ### Neutral
-- **Mineral Ground** (`#e9e9e9`): Main page background.
-- **Paper** (`#f7f7f7`): High-contrast foregrounds and selected control text.
-- **Ink** (`#171717`): Primary copy, dark visual studies, and selected filters.
-- **Secondary Ink** (`#5e5e5e`): Supporting copy on the mineral background.
-- **Divider** (`#c9c9c9`): Structural rules and quiet control outlines.
-- **Mid Gray** (`#777777`): A supporting plane in the monochrome 3D study.
-- **Contact Ink** (`#f7f7f7`): High-contrast text on the black contact surface.
-- **Contact Note** (`#c3c3c3`): Supporting contact text on the black surface.
+- **Mineral Ground** (`#e9ebea`): Main page background.
+- **Paper** (`#f7f8f6`): High-contrast foregrounds and selected control text.
+- **Ink** (`#17201f`): Primary copy, dark visual studies, and selected filters.
+- **Secondary Ink** (`#59615e`): Supporting copy on the mineral background.
+- **Divider** (`#c9cfcb`): Structural rules and quiet control outlines.
+- **Contact Ink** (`#191512`): High-contrast text on the orange contact surface.
+- **Contact Note** (`#281712`): Supporting contact text on the orange surface.
 
 ### Named Rules
-**The Artwork-Only Color Rule.** All site chrome is grayscale. Preserve original color within portfolio images and artwork without applying grayscale filters.
+**The One Accent Rule.** Keep orange as the only interface accent. Color inside portfolio pages belongs to the artwork, not the site chrome.
 
 ## Typography
 
@@ -109,8 +111,8 @@ The site uses square image edges, thin rules, crop corners, and geometric cuts. 
 
 ### Buttons
 - **Shape:** Hire action and navigation are square; gallery filters are pill-shaped (`30px`); 3D controls are circular.
-- **Primary:** Black contact field with white text; the action opens an email addressed to the contact listed in the supplied portfolio.
-- **Hover / Focus:** Grayscale contrast shifts on controls; keyboard focus uses a visible black outline. Never rely on color alone for selected filters.
+- **Primary:** Orange contact field with dark text; the action opens an email addressed to the contact listed in the supplied portfolio.
+- **Hover / Focus:** Color shifts on controls; keyboard focus uses a visible orange outline. Never rely on color alone for selected filters.
 - **Secondary:** Text links use small directional arrows; 3D controls use outlined circles.
 
 ### Chips

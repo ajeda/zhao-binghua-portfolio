@@ -22,7 +22,6 @@ Showcase the owner's design and photography work and make it easy for visitors t
 - Use only facts visible in the supplied portfolio. Do not invent biography details, awards, outcomes, or personal credentials.
 - Personal phone and email are taken from the portfolio cover. Do not treat contact information printed inside a project mockup as the owner's contact details.
 - Keep project content and contact details straightforward to replace.
-- Keep the website interface strictly black, white, and gray; preserve original colors only inside the owner's artwork.
 - Preserve the refined, interactive visual direction, simple palette, mobile layouts, keyboard operation, and `prefers-reduced-motion` support.
 
 ## Evidence on Hand
